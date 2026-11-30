@@ -1,0 +1,15 @@
+node_modules/
+.next/
+.next-*/
+.venv/
+.cache/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+.ruff_cache/
+data/
+dist/
+*.tsbuildinfo
+.local-service-key

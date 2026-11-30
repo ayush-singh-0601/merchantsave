@@ -1,0 +1,19 @@
+{
+  "name": "merchantsave",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "apps/web"
+  ],
+  "scripts": {
+    "setup:local-voice": "uv run --extra voice python -m scripts.setup_local_voice",
+    "dev": "node scripts/dev.mjs --voice",
+    "dev:voice": "node scripts/dev.mjs --voice",
+    "build": "npm run build --workspace apps/web",
+    "start": "npm run start --workspace apps/web",
+    "typecheck": "npm run typecheck --workspace apps/web"
+  },
+  "dependencies": {
+    "dotenv": "^16.6.1"
+  }
+}

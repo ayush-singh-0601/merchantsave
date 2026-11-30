@@ -1,0 +1,13 @@
+export type Language = 'en' | 'hi' | 'hinglish';
+export type Mode = 'voice';
+export type Device = {id: string; label: string; status: string; rental_inr: number; configured_rental_inr: number; return_status: string; health: string; currency: string};
+export type Merchant = {id: string; display_name: string; language_preference: Language; business_status: string; monthly_transactions: number; contact_allowed: boolean; scenario_id: string; fixture: boolean; is_demo: boolean; devices: Device[]};
+export type ToolResult = {status: string; tool: string; reference_id?: string; error?: string; [key: string]: unknown};
+export type CallEvent = {id: number; timestamp: string; type: string; actor: string; correlation_id: string | null; payload: {text?: string; turn_id?: string; language?: string; source?: string; tool?: string; result?: ToolResult; duration_ms?: number; arguments?: Record<string, unknown>; status?: string; intent?: string; [key: string]: unknown}};
+export type Pending = {tool: string; nonce: string; prompt: string; device_id?: string; offer_id?: string};
+export type HandoffSummary = {reason: string; merchant_concern: string | null; latest_merchant_words: string | null; merchant_decision: string; retention_topics_discussed: string[]; details_and_checks_reported: string[]; next_action: string; human_review_status: string; live_transfer: boolean};
+export type Session = {id: string; token?: string; merchant_id: string; merchant: Merchant; device_id: string | null; mode: Mode; language: Language; state: string; outcome: string | null; reason: string | null; verified: boolean; consent: boolean; offers_presented: number; revision: number; pending: Pending | null; handoff_summary?: HandoffSummary | null; events: CallEvent[]; started_at: string; ended_at: string | null};
+export type Sample = {id: number; turn_id: string; metric_name: string; value_ms: number; measurement_method: string; timestamp: string};
+export type Metrics = {aggregates: Record<string, {count: number; p50: number; p95: number; max: number}>; samples: Sample[]};
+export type Health = {status: string; demo: boolean; voice: {configured: boolean; worker_online: boolean; missing: string[]; model: string; provider: string; message: string; verified: boolean}; limits: {max_call_minutes: number; max_daily_voice_minutes: number}; recording_enabled: boolean};
+export type OutcomeData = {sessions: Session[]; counts: Record<string, number>; metrics: Metrics};
